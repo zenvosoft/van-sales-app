@@ -1,0 +1,8 @@
+{{define "content"}}{{$x := .D.Credit}}{{$s := .D.Settings}}
+<div class="actions no-print"><button type="button" data-print>Print</button><a class="button ghost" href="/sales/{{$x.SaleID}}">Invoice</a><a class="button ghost" href="/trips/{{$x.TripID}}">Trip</a></div>
+<section class="card paper">{{template "company" $s}}
+<h1>Credit note {{$x.Number}}</h1><p>{{$x.Date}} {{clock $x.CreatedAt}}<br>For invoice {{$x.SaleNumber}}<br>Van {{.D.Van.Code}}, taken back by {{$x.By}}</p>
+{{template "buyer" $x.Buyer}}
+<table>{{template "lines" $x.Lines}}<tfoot><tr><th>Net</th><th class="num">{{$x.Net}}</th></tr>{{range .D.Sums}}<tr><th>{{$s.TaxLabel}} {{.Rate}} on {{.Net}}</th><th class="num">{{.Tax}}</th></tr>{{end}}<tr class="sum"><th>Credit {{$s.Currency}}</th><th class="num">{{$x.Total}}</th></tr></tfoot></table>
+<p><strong>{{$x.PayText}}</strong></p><p class="print-only">Signature: ______________________</p></section>
+{{end}}

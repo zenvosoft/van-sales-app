@@ -1,0 +1,8 @@
+{{define "content"}}
+<section class="card"><h1>Settings</h1><form method="post" action="/settings">{{csrf $}}{{formerror .D.F}}
+<h2>On invoices</h2><div class="form-grid">{{input .D.F "company" "Company" "text" "required" "maxlength=100"}}{{input .D.F "tax_no" "Tax number" "text" "maxlength=40"}}{{input .D.F "tax_label" "Name of the tax, for example VAT" "text" "required" "maxlength=20"}}{{input .D.F "currency" "Currency" "text" "maxlength=10"}}</div>
+{{textarea .D.F "address" "Address"}}{{textarea .D.F "footer" "Text below invoices"}}
+<h2>Rules for drivers</h2><div class="form-grid">{{input .D.F "discount" "Highest discount on a line in %" "number" "required" "min=0" "max=100" "step=0.01"}}</div>
+{{checkbox .D.F "block" "No sale on account while an invoice is overdue"}}
+<p class="hint">Tax rates are set for each product. Ask your tax adviser what an invoice needs in your country.</p><div class="actions"><button type="submit">Save</button></div></form></section>
+{{end}}

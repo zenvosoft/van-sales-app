@@ -1,0 +1,10 @@
+{{define "content"}}{{$d := .D}}
+<div class="page-head"><h1>Today</h1><a class="button" href="/trips/new">Open a trip</a></div>
+<div id="today" data-refresh="60">
+<div class="stats"><div class="stat"><strong>{{$d.Sold}}</strong><span>sold on open trips</span></div><div class="stat"><strong>{{$d.Cash}}</strong><span>cash to hand in</span></div><div class="stat"><strong>{{$d.Owed}}</strong><span>owed by customers</span></div><div class="stat{{if $d.Overdue}} bad{{end}}"><strong>{{$d.Overdue}}</strong><span>of it overdue</span></div></div>
+<h2>Vans</h2><div class="table-wrap"><table><thead><tr><th>Van</th><th>Driver</th><th>Trip</th><th class="num">Stops</th><th class="num">Sold</th><th class="num">Cash</th><th>Status</th></tr></thead>
+<tbody>{{range $d.Trips}}<tr><td><a href="/trips/{{.ID}}">{{.Van.Label}}</a></td><td>{{.Driver}}</td><td>{{.Date}}</td><td class="num">{{.Visited}} of {{.Planned}}</td><td class="num">{{.Sold}}</td><td class="num">{{.Money.Due}}</td><td>{{badge .StatusKind .StatusText}}{{if .Pending}} {{badge "warn" "Load waits for the driver"}}{{end}}</td></tr>
+{{else}}<tr><td colspan="7" class="empty">No open trips.</td></tr>{{end}}</tbody></table></div>
+{{if $d.Late}}<h2>Overdue customers</h2><div class="table-wrap"><table><thead><tr><th>Customer</th><th class="num">Owes</th><th class="num">Overdue</th></tr></thead><tbody>{{range $d.Late}}<tr><td><a href="/customers/{{.ID}}">{{.Label}}</a></td><td class="num">{{.Balance}}</td><td class="num minus">{{.Overdue}}</td></tr>{{end}}</tbody></table></div>{{end}}
+</div>
+{{end}}

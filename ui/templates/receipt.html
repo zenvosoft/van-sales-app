@@ -1,0 +1,8 @@
+{{define "content"}}{{$x := .D.Receipt}}{{$s := .D.Settings}}
+<div class="actions no-print"><button type="button" data-print>Print</button><a class="button ghost" href="/trips/{{$x.TripID}}">Trip</a></div>
+<section class="card paper">{{template "company" $s}}
+<h1>Receipt {{$x.Number}}</h1><p>{{$x.Date}} {{clock $x.CreatedAt}}<br>Van {{.D.Van.Code}}, received by {{$x.By}}</p>
+{{template "buyer" $x.Buyer}}
+<table><tfoot><tr class="sum"><th>Received {{$s.Currency}}</th><th class="num">{{$x.Amount}}</th></tr></tfoot></table>
+<p>{{$x.PayText}}{{if $x.Ref}}, number {{$x.Ref}}{{end}}</p><p class="no-print hint">The customer owes {{.D.Balance}} now.</p><p class="print-only">Signature: ______________________</p></section>
+{{end}}

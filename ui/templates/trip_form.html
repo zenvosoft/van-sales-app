@@ -1,0 +1,6 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{choose .D.F "van_id" "Van" .D.X "required"}}{{input .D.F "date" "Date" "date" "required"}}{{input .D.F "float" "Cash for change" "number" "min=0" "step=0.01"}}</div>
+<p class="hint">The date decides which customers are planned stops. The cash for change comes back in the evening.</p>
+<div class="actions"><button type="submit">Open and load</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form></section>
+{{end}}

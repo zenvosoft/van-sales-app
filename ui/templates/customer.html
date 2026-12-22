@@ -1,0 +1,8 @@
+{{define "content"}}{{$v := .D}}
+<div class="page-head"><h1>{{$v.Label}}{{if not $v.Active}} {{badge "muted" "Not active"}}{{end}}{{if $v.Erased}} {{badge "muted" "Personal data erased"}}{{end}}</h1>{{if not $v.Erased}}<a class="button ghost" href="/customers/{{$v.ID}}/edit">Edit</a>{{end}}</div>
+<div class="grid two"><section class="card"><h2>Customer</h2><dl class="facts"><dt>Address</dt><dd>{{or $v.Address "–"}}</dd><dt>Phone</dt><dd>{{or $v.Phone "–"}}</dd><dt>Tax number</dt><dd>{{or $v.TaxNo "–"}}</dd><dt>Van</dt><dd>{{or $v.Van.Label "every van"}}</dd><dt>Days</dt><dd>{{or $v.DaysText "not planned"}}</dd><dt>Place</dt><dd>{{$v.Position}}</dd></dl></section>
+<section class="card"><h2>Account</h2>{{template "account" $v}}<p class="hint">Payments are used for the invoice that is due first.</p></section></div>
+<section class="card"><h2>Latest documents</h2>{{template "docs" $v}}</section>
+{{if and (not $v.Active) (not $v.Erased) (can $ "admin")}}<section class="card"><h2>Personal data</h2><p>Erases name, address, phone and tax number here and on the invoices, credit notes and receipts. Amounts stay under the code. Many countries require you to keep invoices for years: print or export what you have to keep before, or wait. Older backups still hold the data.</p><form method="post" action="/customers/{{$v.ID}}/erase" data-confirm="Erase this data for good, also on the invoices?">{{csrf $}}<button class="danger" type="submit">Erase personal data</button></form></section>{{end}}
+{{template "history" $v.History}}
+{{end}}

@@ -1,0 +1,11 @@
+{{define "content"}}{{$v := .D}}{{$f := $v.F}}{{$c := $v.Customer}}{{$disc := $v.Settings.MaxDiscount}}
+<div class="page-head"><h1>Sell to {{$c.Name}}</h1><a class="button ghost" href="/trips/{{$v.Trip.ID}}/visit?customer={{$c.ID}}">Back</a></div>
+{{if gt $c.Balance 0}}<p class="{{if $c.Overdue}}notice{{else}}debt{{end}}">Owes {{$c.Balance}}{{if $c.Overdue}}, {{$c.Overdue}} of it is overdue{{if $v.Settings.BlockOverdue}}. Nothing can be sold on account until it is paid{{end}}{{end}}.</p>{{end}}
+<form class="card" method="post" action="/trips/{{$v.Trip.ID}}/sell" data-sell>{{csrf $}}{{formerror $f}}<input type="hidden" name="key" value="{{$v.Key}}"><input type="hidden" name="customer_id" value="{{$c.ID}}">
+<div class="table-wrap"><table class="goods"><thead><tr><th>Product</th><th>Quantity</th>{{if $disc}}<th>Discount %</th>{{end}}</tr></thead>
+<tbody>{{range $v.Stock}}<tr data-price="{{printf "%d" .Price}}" data-rate="{{printf "%d" .Tax}}"><td>{{.Name}}<br><span class="hint">{{.Price}}, {{.Good}} on the van{{if gt .Case 1}}, case of {{.Case}}{{end}}</span></td><td><input data-qty type="number" min="0" max="{{.Good}}" step="1" inputmode="numeric" aria-label="Quantity of {{.Name}}" name="qty_{{.ID}}" value="{{$f.Get (print "qty_" .ID)}}"></td>{{if $disc}}<td><input data-discount type="number" min="0" max="{{$disc.Plain}}" step="0.01" inputmode="decimal" aria-label="Discount on {{.Name}}" name="disc_{{.ID}}" value="{{$f.Get (print "disc_" .ID)}}"></td>{{end}}</tr>
+{{else}}<tr><td colspan="3" class="empty">Nothing to sell is on the van.</td></tr>{{end}}</tbody></table></div>
+{{choose $f "pay" "How the customer pays" $v.Pay "required"}}
+<div class="total-bar"><span>Total with tax<br><strong data-total>–</strong></span><button type="submit">Write the invoice</button></div></form>
+<script src="/assets/sell.js" defer></script>
+{{end}}

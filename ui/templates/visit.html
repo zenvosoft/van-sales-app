@@ -1,0 +1,9 @@
+{{define "content"}}{{$v := .D}}{{$c := $v.Customer}}
+<div class="page-head"><h1>{{$c.Name}}</h1><a class="button ghost" href="/trips/{{$v.Trip.ID}}">Back to the trip</a></div>
+<p class="hint">{{$c.Code}}{{if $c.Address}}, {{$c.Address}}{{end}}{{if $c.Phone}}, <a href="tel:{{$c.Phone}}">{{$c.Phone}}</a>{{end}}</p>
+<p><a class="button" href="/trips/{{$v.Trip.ID}}/sell?customer={{$c.ID}}">Sell</a></p>
+<div class="grid two"><section class="card"><h2>Account</h2>{{template "account" $c}}
+{{if gt $c.Balance 0}}<h3>Take a payment</h3><form method="post" action="/trips/{{$v.Trip.ID}}/collect">{{csrf $}}<input type="hidden" name="key" value="{{$v.Key}}"><input type="hidden" name="customer_id" value="{{$c.ID}}"><div class="form-grid"><div class="field"><label for="amount">Amount</label><input id="amount" type="number" name="amount" min="0.01" max="{{$c.Balance.Plain}}" step="0.01" value="{{$c.Balance.Plain}}" required></div><div class="field"><label for="pay">Paid by</label><select id="pay" name="pay">{{range $v.Pay}}<option value="{{.Value}}">{{.Label}}</option>{{end}}</select></div><div class="field"><label for="ref">Number of the cheque or payment</label><input id="ref" name="ref" maxlength="60"></div></div><button type="submit">Book the payment</button></form>{{end}}</section>
+<section class="card"><h2>Latest documents</h2>{{template "docs" $c}}<p class="hint">Open an invoice to take goods back.</p></section></div>
+<section class="card"><h2>No sale today</h2><form class="inline" method="post" action="/trips/{{$v.Trip.ID}}/skip">{{csrf $}}<input type="hidden" name="customer_id" value="{{$c.ID}}"><div class="field grow"><label for="reason">Reason</label><select id="reason" name="reason" required><option value="">Choose…</option>{{range $v.Reasons}}<option>{{.}}</option>{{end}}</select></div><button class="ghost" type="submit">Note and go on</button></form></section>
+{{end}}

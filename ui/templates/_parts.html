@@ -1,0 +1,19 @@
+{{define "history"}}<section class="card no-print"><h2>History</h2>
+{{if .}}<ul class="history">{{range .}}<li><span class="hint">{{datetime .CreatedAt}}</span> <strong>{{.Actor}}</strong> {{.Action}}{{if .Detail}}: {{.Detail}}{{end}}</li>{{end}}</ul>{{else}}<p class="empty">Nothing recorded yet.</p>{{end}}
+</section>{{end}}
+
+{{define "formend"}}<div class="actions"><button type="submit">Save</button><a class="button ghost" href="{{.}}">Cancel</a></div>{{end}}
+
+{{define "company"}}<p><strong>{{or .Company "Company name missing in the settings"}}</strong>{{if .Address}}<br><span class="prose">{{.Address}}</span>{{end}}{{if .TaxNo}}<br>Tax number {{.TaxNo}}{{end}}</p>{{end}}
+
+{{define "buyer"}}<p>{{.Name}}{{if .Address}}<br><span class="prose">{{.Address}}</span>{{end}}{{if .TaxNo}}<br>Tax number {{.TaxNo}}{{end}}</p>{{end}}
+
+{{define "lines"}}<tbody>{{range .}}<tr><td>{{.Name}}<br><span class="hint">{{.Qty}} × {{.Price}}{{if .Discount}} less {{.Discount}}{{end}}, tax {{.Rate}}{{if .Bad}}, damaged: {{.Bad}}{{end}}</span></td><td class="num">{{.Net}}</td></tr>{{end}}</tbody>{{end}}
+
+{{define "docs"}}{{range .Sales}}<div class="row"><span><a href="/sales/{{.ID}}">{{.Number}}</a><br><span class="hint">{{.Date}}, {{.Buyer.Name}}, {{.PayText}}</span></span><span>{{.Total}}</span></div>{{end}}
+{{range .Credits}}<div class="row"><span><a href="/credits/{{.ID}}">{{.Number}}</a><br><span class="hint">{{.Date}}, {{.Buyer.Name}}, {{.PayText}}</span></span><span class="minus">-{{.Total}}</span></div>{{end}}
+{{range .Receipts}}<div class="row"><span><a href="/receipts/{{.ID}}">{{.Number}}</a><br><span class="hint">{{.Date}}, {{.Buyer.Name}}, payment by {{.PayText}}</span></span><span>{{.Amount}}</span></div>{{end}}
+{{if not (or .Sales .Credits .Receipts)}}<p class="empty">None yet.</p>{{end}}{{end}}
+
+{{define "account"}}<dl class="facts"><dt>Owes</dt><dd><strong>{{.Balance}}</strong>{{if .Overdue}} {{badge "bad" (print "Overdue " .Overdue)}}{{end}}</dd><dt>Credit</dt><dd>{{if .Limit}}limit {{.Limit}}, {{.Terms}} days to pay{{else}}pays at once{{end}}</dd></dl>
+{{range .Open}}<div class="row"><span>{{if .SaleID}}<a href="/sales/{{.SaleID}}">{{.Number}}</a>{{else}}{{.Number}}{{end}}<br><span class="hint">due {{.Due}}{{if .Late}}, days late: {{.Late}}{{end}}</span></span><span>{{.Left}}</span></div>{{end}}{{end}}

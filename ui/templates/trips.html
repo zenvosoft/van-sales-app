@@ -1,0 +1,7 @@
+{{define "content"}}
+<div class="page-head"><h1>Trips</h1>{{if can $ "operator"}}<a class="button" href="/trips/new">Open a trip</a>{{end}}</div>
+{{if can $ "operator"}}<form class="filters" method="get" action="/trips">{{choose .D.F "van" "Van" .D.Vans}}<button type="submit">Show</button></form>{{end}}
+<div class="table-wrap"><table><thead><tr><th>Trip</th><th>Van</th><th>Driver</th><th class="num">Sold</th><th class="num">Cash difference</th><th class="num">Goods difference</th><th>Status</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td><a href="/trips/{{.ID}}">{{.Date}}</a></td><td>{{.Van.Label}}</td><td>{{.Driver}}</td><td class="num">{{.Sold}}</td><td class="num{{if lt .CashDiff 0}} minus{{end}}">{{if .Counted}}{{.CashDiff}}{{else}}–{{end}}</td><td class="num{{if lt .StockDiff 0}} minus{{end}}">{{if .Counted}}{{.StockDiff}}{{else}}–{{end}}</td><td>{{badge .StatusKind .StatusText}}</td></tr>
+{{else}}<tr><td colspan="7" class="empty">No trips yet.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}

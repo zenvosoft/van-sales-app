@@ -1,0 +1,9 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}" enctype="multipart/form-data">{{csrf $}}{{formerror .D.F}}
+<div class="field"><label for="file">CSV file</label><input id="file" type="file" name="file" accept=".csv,text/csv"></div>
+{{textarea .D.F "text" "Or paste the lines here"}}
+<div class="actions"><button type="submit">Import</button><a class="button ghost" href="{{.D.Back}}">Cancel</a></div></form></section>
+<section class="card"><h2>Format</h2><pre>{{.D.X}}
+{{if eq .D.Back "/products"}}COLA33,Cola 0.33 l,can,24,0.85,19{{else}}C100,Corner Shop,1 Mill Road,555 0100,,V1,135,10,500,14,0{{end}}</pre>
+<ul><li>Comma or semicolon separates the columns.</li><li>A code that exists is changed, any other one is added.</li><li>One wrong line stops the whole file.</li>{{if eq .D.Back "/customers"}}<li>Days are numbers from 1 for Monday to 7 for Sunday.</li><li>The opening balance only counts for new customers.</li>{{end}}</ul></section>
+{{end}}

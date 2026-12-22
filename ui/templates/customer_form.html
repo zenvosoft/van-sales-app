@@ -1,0 +1,8 @@
+{{define "content"}}{{$f := .D.F}}
+<section class="card"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror $f}}
+<div class="form-grid">{{input $f "code" "Code" "text" "required" "maxlength=20"}}{{input $f "name" "Name" "text" "required" "maxlength=100"}}{{input $f "address" "Address" "text" "maxlength=200"}}{{input $f "phone" "Phone" "tel" "maxlength=40"}}{{input $f "tax_no" "Tax number" "text" "maxlength=40"}}</div>
+<h2>Round</h2><div class="form-grid">{{choose $f "van_id" "Van, or empty for every van" .D.X.Vans}}{{input $f "position" "Place in the round" "number" "min=0" "max=9999"}}</div>
+<div class="days">{{range .D.X.Days}}{{checkbox $f .Field .Name}}{{end}}</div>
+<h2>Credit</h2><div class="form-grid">{{input $f "limit" "Credit limit, 0 to sell only for cash" "number" "min=0" "step=0.01"}}{{input $f "terms" "Days to pay" "number" "min=0" "max=365"}}{{if .D.New}}{{input $f "opening" "Owes already" "number" "min=0" "step=0.01"}}{{end}}</div>
+{{checkbox $f "active" "Active"}}{{template "formend" .D.Back}}</form></section>
+{{end}}

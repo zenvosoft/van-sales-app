@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Vans</h1>{{if can $ "supervisor"}}<a class="button" href="/vans/new">Add van</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Van</th><th>Number plate</th><th>Driver</th><th class="num">Invoices</th><th></th></tr></thead>
+<tbody>{{range .D}}<tr><td><a href="/vans/{{.ID}}">{{.Label}}</a></td><td>{{or .Plate "–"}}</td><td>{{.Driver}}</td><td class="num">{{.Invoices}}</td><td>{{if not .Active}}{{badge "muted" "Not active"}}{{end}}</td></tr>
+{{else}}<tr><td colspan="5" class="empty">No vans.</td></tr>{{end}}</tbody></table></div>
+{{end}}

@@ -1,0 +1,5 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=20"}}{{input .D.F "name" "Name" "text" "required" "maxlength=100"}}{{input .D.F "unit" "Unit that is sold" "text" "required" "maxlength=20"}}{{input .D.F "case" "Pieces in a case, 1 for no cases" "number" "required" "min=1" "max=10000"}}{{input .D.F "price" "Price of a piece without tax" "number" "required" "min=0" "step=0.01"}}{{input .D.F "tax" "Tax %" "number" "required" "min=0" "max=100" "step=0.01"}}</div>
+{{checkbox .D.F "active" "Active"}}<p class="hint">A new price counts from the next invoice. Invoices that were written keep theirs.</p>{{template "formend" .D.Back}}</form></section>
+{{end}}

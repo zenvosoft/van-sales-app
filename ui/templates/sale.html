@@ -1,0 +1,11 @@
+{{define "content"}}{{$v := .D}}{{$s := $v.Settings}}
+<div class="actions no-print"><button type="button" data-print>Print</button>{{if $v.CanBack}}<a class="button ghost" href="/sales/{{$v.ID}}/return">Take goods back</a>{{end}}<a class="button ghost" href="/trips/{{$v.TripID}}">Trip</a></div>
+<section class="card paper">{{template "company" $s}}
+<h1>Invoice {{$v.Number}}</h1><p>{{$v.Date}} {{clock $v.CreatedAt}}<br>Van {{$v.Van.Code}}, sold by {{$v.By}}</p>
+{{template "buyer" $v.Buyer}}
+<table>{{template "lines" $v.Lines}}<tfoot><tr><th>Net</th><th class="num">{{$v.Net}}</th></tr>{{range $v.Sums}}<tr><th>{{$s.TaxLabel}} {{.Rate}} on {{.Net}}</th><th class="num">{{.Tax}}</th></tr>{{end}}<tr class="sum"><th>Total {{$s.Currency}}</th><th class="num">{{$v.Total}}</th></tr></tfoot></table>
+<p><strong>{{if eq $v.Pay "credit"}}To pay by {{$v.Due}}{{else}}Paid: {{$v.PayText}}{{end}}</strong></p>
+{{if $s.Footer}}<p class="prose hint">{{$s.Footer}}</p>{{end}}<p class="print-only">Goods received: ______________________</p></section>
+{{if $v.Credits}}<section class="card no-print"><h2>Goods that came back</h2>{{range $v.Credits}}<div class="row"><span><a href="/credits/{{.ID}}">{{.Number}}</a><br><span class="hint">{{.Date}}, {{.PayText}}</span></span><span class="minus">-{{.Total}}</span></div>{{end}}</section>{{end}}
+{{if can $ "operator"}}{{template "history" $v.History}}{{end}}
+{{end}}

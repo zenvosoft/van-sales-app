@@ -1,0 +1,7 @@
+{{define "content"}}
+<section class="card"><h1>{{.D.Title}}</h1><form method="post" action="{{.D.Action}}">{{csrf $}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=10"}}{{input .D.F "name" "Name" "text" "maxlength=60"}}{{input .D.F "plate" "Number plate" "text" "maxlength=20"}}{{input .D.F "driver" "Login of the driver" "text" "required" "maxlength=60" "autocomplete=off"}}</div>
+{{checkbox .D.F "active" "Active"}}
+<p class="hint">The code starts the numbers of all documents, such as V1-000001, and cannot change after the first one. The login is the username of an account with the role Driver. A new driver counts from the next trip.</p>
+{{template "formend" .D.Back}}</form></section>
+{{end}}

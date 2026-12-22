@@ -1,0 +1,44 @@
+/* Styles specific to the van sales pages. */
+.minus{color:var(--bad)}
+.field.grow{flex:1;min-width:220px}
+.history{margin:0;padding-left:1.1rem}
+.notice{padding:.75rem 1rem;border-radius:8px;margin:0 0 1rem;background:var(--bad-bg);color:var(--bad)}
+.filters .check{margin-bottom:.6rem}
+td:first-child a,td button{white-space:nowrap}
+progress{width:160px;max-width:100%;height:14px;vertical-align:middle;accent-color:var(--accent)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.4rem 0;border-bottom:1px solid var(--line)}
+.row form{margin:0}
+.prose{white-space:pre-wrap}
+pre{overflow-x:auto;background:#f7f0ea;padding:.75rem;border-radius:6px}
+.page-head h2{margin:0}
+.actions form{margin:0}
+.debt{padding:.75rem 1rem;border-radius:8px;margin:0 0 1rem;background:#f7f0ea}
+.stop{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.stop a{font-weight:600}
+td input[type=number]{width:6.5rem;margin:0}
+.goods td{vertical-align:middle}
+.paper{max-width:460px;margin:0 auto 1rem}
+.paper h1{font-size:1.25rem;margin:.5rem 0}
+.paper p{margin:.25rem 0}
+.paper table{margin:.75rem 0;min-width:0}
+.paper td,.paper th{padding:.35rem .25rem}
+.paper .sum th{font-size:1.15rem}
+.total-bar{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:#fff;border-top:2px solid var(--accent);padding:.75rem 0}
+.total-bar strong{font-size:1.35rem}
+.radio{display:flex;gap:.6rem;align-items:center;padding:.45rem 0}
+.radio input{width:auto;margin:0}
+.row+.actions{margin-top:1rem}
+.actions.no-print{margin-bottom:.75rem}
+.days{display:flex;flex-wrap:wrap;gap:0 1.25rem}
+tfoot th{color:var(--text)}
+summary{cursor:pointer;font-weight:600}
+details.card>form{margin-top:1rem}
+.print-only{display:none}
+@media (max-width:500px){
+dl.facts{grid-template-columns:1fr;gap:0}
+dl.facts dd{margin-bottom:.5rem}
+.hero{padding:2rem .5rem}
+.hero h1{font-size:1.8rem}
+.filters .field,.filters input,.filters select{width:100%!important}
+}
+@media print{.paper{max-width:none;border:0;box-shadow:none;padding:0;margin:0}.paper a{color:inherit;text-decoration:none}.no-print,details,form{display:none}.print-only{display:block;margin-top:3rem}}

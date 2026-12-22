@@ -1,0 +1,7 @@
+{{define "content"}}{{$man := can $ "supervisor"}}
+<div class="page-head"><h1>Products</h1>{{if $man}}<div class="actions"><a class="button" href="/products/new">Add product</a><a class="button ghost" href="/products/import">Import</a></div>{{end}}</div>
+<form class="filters" method="get" action="/products">{{input .D.F "q" "Code or name" "search"}}<button type="submit">Show</button></form>
+<div class="table-wrap"><table><thead><tr><th>Product</th><th>Unit</th><th class="num">Case</th><th class="num">Price without tax</th><th class="num">Tax</th><th></th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td>{{if $man}}<a href="/products/{{.ID}}/edit">{{.Label}}</a>{{else}}{{.Label}}{{end}}</td><td>{{.Unit}}</td><td class="num">{{if gt .Case 1}}{{.Case}}{{else}}–{{end}}</td><td class="num">{{.Price}}</td><td class="num">{{.Tax}}</td><td>{{if not .Active}}{{badge "muted" "Not active"}}{{end}}</td></tr>
+{{else}}<tr><td colspan="6" class="empty">No products.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}

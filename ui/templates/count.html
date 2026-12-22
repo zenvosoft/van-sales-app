@@ -1,0 +1,8 @@
+{{define "content"}}{{$f := .D.F}}{{$t := .D.Trip}}
+<h1>Count {{$t.Van.Label}}</h1><p class="hint">{{$t.Date}}, driver {{$t.Driver}}. Count together with the driver and enter what is there, not what should be there. The differences appear afterwards.</p>
+<form method="post" action="/trips/{{$t.ID}}/count">{{csrf $}}{{formerror $f}}
+<section class="card"><h2>Goods</h2><div class="table-wrap"><table class="goods"><thead><tr><th>Product</th><th>Good pieces</th><th>Damaged</th></tr></thead><tbody>{{range .D.Known}}<tr><td>{{.Label}}</td><td><input type="number" min="0" step="1" inputmode="numeric" required aria-label="{{.Name}}, good" name="good_{{.ID}}" value="{{$f.Get (print "good_" .ID)}}"></td><td><input type="number" min="0" step="1" inputmode="numeric" aria-label="{{.Name}}, damaged" name="bad_{{.ID}}" value="{{$f.Get (print "bad_" .ID)}}"></td></tr>{{end}}</tbody></table></div>
+{{if .D.Other}}<details><summary>Something else was on the van</summary><div class="table-wrap"><table class="goods"><tbody>{{range .D.Other}}<tr><td>{{.Label}}</td><td><input type="number" min="0" step="1" aria-label="{{.Name}}, good" name="good_{{.ID}}" value="{{$f.Get (print "good_" .ID)}}"></td><td><input type="number" min="0" step="1" aria-label="{{.Name}}, damaged" name="bad_{{.ID}}" value="{{$f.Get (print "bad_" .ID)}}"></td></tr>{{end}}</tbody></table></div></details>{{end}}</section>
+<section class="card"><h2>Cash</h2>{{input $f "cash" "Coins and notes, with the cash for change" "number" "required" "min=0" "step=0.01"}}<p class="hint">Without cheques and card slips.</p></section>
+<div class="actions"><button type="submit">Save the count</button><a class="button ghost" href="/trips/{{$t.ID}}">Cancel</a></div></form>
+{{end}}

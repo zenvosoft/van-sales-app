@@ -1,0 +1,7 @@
+{{define "content"}}{{$v := .D}}{{$f := $v.F}}
+<h1>Goods back from {{$v.Buyer.Name}}</h1><p class="hint">Invoice {{$v.Number}} of {{$v.Date}}. The credit uses the prices of the invoice.</p>
+<form class="card" method="post" action="/sales/{{$v.ID}}/return">{{csrf $}}{{formerror $f}}<input type="hidden" name="key" value="{{$v.Key}}">
+<div class="table-wrap"><table class="goods"><thead><tr><th>Product</th><th>Good, can be sold</th><th>Damaged</th></tr></thead><tbody>{{range $i, $l := $v.Lines}}{{$left := index $v.Left $i}}<tr><td>{{$l.Name}}<br><span class="hint">sold: {{$l.Qty}}, can come back: {{$left}}</span></td><td><input type="number" min="0" max="{{$left}}" step="1" inputmode="numeric" aria-label="{{$l.Name}}, good" name="good_{{$i}}" value="{{$f.Get (print "good_" $i)}}"></td><td><input type="number" min="0" max="{{$left}}" step="1" inputmode="numeric" aria-label="{{$l.Name}}, damaged" name="bad_{{$i}}" value="{{$f.Get (print "bad_" $i)}}"></td></tr>{{end}}</tbody></table></div>
+{{choose $f "pay" "The money" $v.Ways "required"}}
+<div class="actions"><button type="submit">Write the credit note</button><a class="button ghost" href="/sales/{{$v.ID}}">Cancel</a></div></form>
+{{end}}

@@ -1,0 +1,8 @@
+{{define "content"}}{{$f := .D.F}}{{$t := .D.Trip}}
+<h1>Load {{$t.Van.Label}}</h1><p class="hint">{{$t.Date}}, driver {{$t.Driver}}. The suggestion is what the last trips sold on average, less what is on the van or waits to be accepted, in full cases.</p>
+<form method="post" action="/trips/{{$t.ID}}/load">{{csrf $}}{{formerror $f}}
+<div class="table-wrap"><table class="goods"><thead><tr><th>Product</th><th class="num">On the van</th><th class="num">Suggested</th><th>Cases</th><th>Pieces</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td>{{.Label}}<br><span class="hint">{{if gt .Case 1}}case of {{.Case}}{{else}}{{.Unit}}{{end}}</span></td><td class="num">{{.Good}}</td><td class="num">{{if .Suggest}}{{.Cases .Suggest}}{{else}}–{{end}}</td><td>{{if gt .Case 1}}<input type="number" min="0" step="1" inputmode="numeric" aria-label="Cases of {{.Name}}" name="cases_{{.ID}}" value="{{$f.Get (print "cases_" .ID)}}">{{else}}–{{end}}</td><td><input type="number" min="0" step="1" inputmode="numeric" aria-label="Pieces of {{.Name}}" name="pieces_{{.ID}}" value="{{$f.Get (print "pieces_" .ID)}}"></td></tr>
+{{else}}<tr><td colspan="5" class="empty">No products. Add them first.</td></tr>{{end}}</tbody></table></div>
+<div class="actions"><button type="submit">Prepare the load</button><a class="button ghost" href="/trips/{{$t.ID}}">Back to the trip</a></div></form>
+{{end}}
